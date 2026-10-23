@@ -1,0 +1,10 @@
+# Ghostty config, linked to ~/.config/ghostty/config by `stow ghostty`.
+#
+# Ghostty on macOS also reads
+#   ~/Library/Application Support/com.mitchellh.ghostty/config.ghostty
+# *after* this file, so anything set there overrides this one. Keep that
+# file empty (or delete it).
+
+theme = rose pine
+background = 000000
+background-opacity = 0.7
