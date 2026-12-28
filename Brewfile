@@ -1,8 +1,7 @@
-# Terminal + multiplexer
+# Terminal
 cask "ghostty"
-brew "herdr"
 
-# Dotfile linking: `stow herdr nvim ghostty`
+# Dotfile linking: `stow nvim ghostty`
 brew "stow"
 
 # Neovim (>= 0.12 for vim.pack) and what init.lua shells out to

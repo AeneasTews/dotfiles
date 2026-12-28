@@ -1,8 +1,8 @@
-# Runtime state written by herdr into its own (stowed) config dir.
-herdr/.config/herdr/session.json
-herdr/.config/herdr/.plugins.lock
-herdr/.config/herdr/*.log
-herdr/.config/herdr/*.sock
-herdr/.config/herdr/*.sock.*
-herdr/.config/herdr/session-snapshots/
-herdr/.config/herdr/release-notes.json
+# macOS Finder metadata
+.DS_Store
+
+# Local backups
+*.bak*
+
+# Machine-specific, kept out of this public repo
+automount/
