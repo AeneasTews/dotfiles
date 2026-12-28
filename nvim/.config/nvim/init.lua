@@ -82,6 +82,11 @@ vim.api.nvim_create_autocmd('LspAttach', {
 -- File explorer (snacks.nvim) ---
 -- Also doubles as the image backend for flutter-icons below, hence being
 -- configured up here instead of in the Flutter section.
+-- snacks only recognises kitty/ghostty/wezterm by name. Rex is built on
+-- libghostty (kitty graphics + unicode placeholders), so treat it as ghostty.
+if vim.env.TERM_PROGRAM == 'rex' then
+  vim.env.SNACKS_GHOSTTY = 'true'
+end
 require('snacks').setup({
   image = { enabled = true },
   explorer = {}, -- sidebar tree; replaces netrw
@@ -106,6 +111,12 @@ require('blink.cmp').setup({
     -- to jump snippet placeholders. <C-y> accepts under either preset.
     preset = 'super-tab',
   },
+  -- Docs for the highlighted completion item, shown beside the menu.
+  completion = {
+    documentation = { auto_show = true, auto_show_delay_ms = 200 },
+  },
+  -- Parameter hints while typing a call: pops up after `(` and `,`.
+  signature = { enabled = true },
   sources = {
     -- renders Icons.*/Symbols.* glyphs inline in completion docs
     transform_items = require('flutter-icons').transform_items,
