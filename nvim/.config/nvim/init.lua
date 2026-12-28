@@ -45,7 +45,7 @@ vim.o.shiftwidth = 2
 vim.o.tabstop = 2
 vim.o.softtabstop = 2
 
-require('nvim-treesitter').install({ 'python', 'dart', 'markdown', 'markdown_inline' })
+require('nvim-treesitter').install({ 'python', 'dart', 'odin', 'markdown', 'markdown_inline' })
 require('rose-pine').setup({
   palette = {
     main = { base = '#000000' },
@@ -57,7 +57,7 @@ vim.cmd('colorscheme rose-pine')
 vim.lsp.config('*', {
   capabilities = require('blink.cmp').get_lsp_capabilities(),
 })
-vim.lsp.enable({ 'basedpyright', 'ruff' })
+vim.lsp.enable({ 'basedpyright', 'ruff', 'ols' })
 
 -- Ruff's hover
 vim.api.nvim_create_autocmd('LspAttach', {
@@ -119,6 +119,7 @@ require('conform').setup({
     -- Explicit (rather than relying on the dartls lsp_format fallback below)
     -- so it works the moment a buffer opens, before dartls finishes attaching.
     dart = { 'dart_format' },
+    odin = { 'odinfmt' },
   },
 })
 
